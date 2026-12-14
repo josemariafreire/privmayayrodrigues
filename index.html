@@ -727,9 +727,15 @@ document.querySelectorAll('[data-destination]').forEach(link => {
 });
 const presellVideo = document.querySelector('.slot1-video');
 if (presellVideo) {
-  presellVideo.addEventListener('timeupdate', () => {
-    presellVideo.classList.toggle('blurred', presellVideo.currentTime >= 3);
-  });
+  let presellBlurred = false;
+  let presellPlayStart = null;
+  const blurPresellVideo = () => {
+    if (!presellBlurred && (presellVideo.currentTime >= 3 || (presellPlayStart !== null && Date.now() - presellPlayStart >= 3200))) presellBlurred = true;
+    if (presellBlurred) presellVideo.classList.add('blurred');
+  };
+  presellVideo.addEventListener('playing', () => { if (!presellPlayStart) presellPlayStart = Date.now(); });
+  presellVideo.addEventListener('timeupdate', blurPresellVideo);
+  setInterval(blurPresellVideo, 250);
 }
 $('#close-dialog').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
