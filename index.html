@@ -669,10 +669,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #f26b21;outline-offset:5p
 .alternative-access{margin-top:0}
 /* Card de destaques removido */
 .section-divider,.slider-card{display:none!important}
-/* Video slot 2 na presell: 3 seg nitido, depois borrado; clique redireciona */
+/* Video na presell: sempre borrado; clique redireciona */
 .slot1-wrap{display:block;width:100%;margin:0 0 20px;border-radius:24px;overflow:hidden;border:1px solid rgba(242,107,33,.35);box-shadow:0 14px 36px rgba(242,107,33,.22);background:#7c2d12;line-height:0;cursor:pointer;text-decoration:none}
-.slot1-video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:filter .5s,transform .5s}
-.slot1-video.blurred{filter:blur(20px) brightness(.8);transform:scale(1.15)}
+.slot1-video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:blur(20px) brightness(.8);transform:scale(1.15)}
 </style>
 </head>
 <body>
@@ -725,18 +724,6 @@ document.querySelectorAll('[data-destination]').forEach(link => {
     else dialog.showModal();
   });
 });
-const presellVideo = document.querySelector('.slot1-video');
-if (presellVideo) {
-  let presellBlurred = false;
-  let presellPlayStart = null;
-  const blurPresellVideo = () => {
-    if (!presellBlurred && (presellVideo.currentTime >= 3 || (presellPlayStart !== null && Date.now() - presellPlayStart >= 3200))) presellBlurred = true;
-    if (presellBlurred) presellVideo.classList.add('blurred');
-  };
-  presellVideo.addEventListener('playing', () => { if (!presellPlayStart) presellPlayStart = Date.now(); });
-  presellVideo.addEventListener('timeupdate', blurPresellVideo);
-  setInterval(blurPresellVideo, 250);
-}
 $('#close-dialog').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
   if (event.target !== dialog) return;
